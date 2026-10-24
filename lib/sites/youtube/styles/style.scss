@@ -10,6 +10,57 @@
 body ytd-app {
   @include override(background, $bg-black);
 
+  div#scroll-outer-container#scroll-outer-container.yt-horizontal-list-renderer
+    div#scroll-container#scroll-container.yt-horizontal-list-renderer
+    div#items#items.yt-horizontal-list-renderer {
+    @include override(
+      (
+        padding-top: 0px,
+        margin-bottom: 1.2rem,
+      )
+    );
+
+    yt-lockup-view-model.lockup.lockup.yt-horizontal-list-renderer.yt-horizontal-list-renderer {
+      @include override(width, 34rem);
+    }
+  }
+
+  div#contents.ytd-rich-grid-renderer.ytd-rich-grid-renderer {
+    @include override(
+      (
+        display: grid,
+        grid-template-columns: repeat(5, minmax(0, 1fr)),
+        gap: 1.2rem,
+        width: 100%,
+      )
+    );
+
+    ytd-rich-item-renderer.ytd-rich-grid-renderer.ytd-rich-grid-renderer {
+      @include override(
+        (
+          display: block,
+          width: 100%,
+          max-width: 100%,
+          margin-left: 0px,
+          margin-right: 0px,
+        )
+      );
+
+      div.ytLockupViewModelHost.ytLockupViewModelHost {
+        @include override(
+          (
+            display: block,
+            width: 100%,
+          )
+        );
+
+        yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeHost {
+          @include override(margin, -8px);
+        }
+      }
+    }
+  }
+
   .ytPageHeaderViewModelHeadlineInfo.ytPageHeaderViewModelHeadlineInfo {
     yt-description-preview-view-model.ytPageHeaderViewModelDescription.ytDescriptionPreviewViewModelClickable.ytDescriptionPreviewViewModelClickable,
     yt-attribution-view-model.ytPageHeaderViewModelAttribution.ytAttributionViewModelHost.ytAttributionViewModelMediumText.ytAttributionViewModelMediumText {
@@ -18,8 +69,12 @@ body ytd-app {
   }
 
   ytd-two-column-browse-results-renderer.style-scope.ytd-browse.ytd-browse {
-    @include override(width, calc(100% - 4rem));
-    @include override(max-width, calc(100% - 4rem));
+    @include override(
+      (
+        width: calc(100% - 4rem),
+        max-width: calc(100% - 4rem),
+      )
+    );
   }
 
   ytd-rich-grid-renderer.style-scope.ytd-two-column-browse-results-renderer.ytd-two-column-browse-results-renderer {
@@ -48,34 +103,54 @@ body ytd-app {
   }
 
   .ytSearchboxComponentSuggestionsContainer.ytSearchboxComponentSuggestionsContainer {
-    @include override(background, $bg-semi-black-1);
-    @include override(backdrop-filter, $filter-blur-6);
-    @include override(border, $border-1);
+    @include override(
+      (
+        background: $bg-semi-black-1,
+        backdrop-filter: $filter-blur-6,
+        border: $border-1,
+      )
+    );
   }
 
   // 3. HEADER, MASTHEAD & SIDEBAR
   ytd-masthead#masthead#masthead
     #background#background.ytd-masthead.ytd-masthead {
-    @include override(background, $bg-semi-black-2);
-    @include override(backdrop-filter, $filter-blur-8);
-    @include override(display, unset);
-    @include override(border-bottom, $border-1);
+    @include override(
+      (
+        background: $bg-semi-black-2,
+        backdrop-filter: $filter-blur-8,
+        display: unset,
+        border-bottom: $border-1,
+      )
+    );
   }
 
   #chips-wrapper#chips-wrapper.ytd-feed-filter-chip-bar-renderer {
-    @include override(background, $bg-semi-black-2);
-    @include override(backdrop-filter, $filter-blur-8);
+    @include override(
+      (
+        background: $bg-semi-black-2,
+        backdrop-filter: $filter-blur-8,
+      )
+    );
   }
 
   div#contentWrapper#contentWrapper ytd-multi-page-menu-renderer {
-    @include override(background, $bg-semi-black-2);
-    @include override(border, $border-1);
+    @include override(
+      (
+        background: $bg-semi-black-2,
+        border: $border-1,
+      )
+    );
   }
 
   div#contentContainer#contentContainer {
-    @include override(background, $bg-semi-black-2);
-    @include override(backdrop-filter, $filter-blur-8);
-    @include override(border-right, $border-1);
+    @include override(
+      (
+        background: $bg-semi-black-2,
+        backdrop-filter: $filter-blur-8,
+        border-right: $border-1,
+      )
+    );
 
     #guide-content#guide-content.ytd-app {
       @include override(background, $bg-transparent);
@@ -95,17 +170,25 @@ body ytd-app {
   // 4. WATCH PAGE & VIDEO METADATA
   div#above-the-fold#above-the-fold.ytd-watch-metadata {
     div#title#title.ytd-watch-metadata {
-      @include override(display, flex);
-      @include override(flex-direction, column);
-      @include override(gap, 4px);
+      @include override(
+        (
+          display: flex,
+          flex-direction: column,
+          gap: 4px,
+        )
+      );
 
       h1.ytd-watch-metadata.ytd-watch-metadata {
-        @include override(font-size, 2.4rem);
-        @include override(line-height, 4rem);
-        @include override(font-weight, 600);
-        @include override(padding, 1rem);
-        @include override(border-radius, 14px);
-        @include override(max-height, max-content);
+        @include override(
+          (
+            font-size: 2.4rem,
+            line-height: 4rem,
+            font-weight: 600,
+            padding: 1rem,
+            border-radius: 14px,
+            max-height: max-content,
+          )
+        );
         @include highlighted;
       }
     }
