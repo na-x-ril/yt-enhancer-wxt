@@ -20,14 +20,40 @@ $toggle-off: rgba(255, 255, 255, 0.28);
   justify-content: center;
 }
 
-.TUXPopover-popover {
-  background: $bg-semi-black-1;
-  backdrop-filter: $filter-blur-6;
-  border: $border-1;
-}
+html body {
+  div.TUXPopover-popover {
+    background: $bg-semi-black-1;
+    backdrop-filter: $filter-blur-6;
+    border: $border-1;
 
-.desktop-playback-menu-popover {
-  background: $bg-transparent;
+    div.desktop-playback-menu-popover {
+      background: $bg-transparent;
+    }
+  }
+
+  div#app {
+    main#main-content-homepage_hot {
+      aside[class*="AsideOneColumnSidebar"]
+        div[class*="DivCommentSidebarTransitionWrapper"].comment-sidebar-transition-enter-done {
+        width: 26rem !important;
+
+        section[class*="BaseCommentContainerStyles"][class*="SectionCommentSidebarContainer"] {
+          max-width: 26rem !important;
+          --comment-panel-max-width: 26rem !important;
+        }
+      }
+    }
+
+    main#grid-main div#main-content-general_search {
+      div[class*="DivSearchContentBodyContainer"] {
+        max-width: calc(100% - 22rem) !important;
+
+        div#search_top-item-list {
+          grid-template-columns: repeat(6, minmax(0px, 1fr)) !important;
+        }
+      }
+    }
+  }
 }
 
 #tiktok-enhancer-popup {
