@@ -58,8 +58,8 @@ const RULES: Array<{ name: string; pattern: RegExp }> = [
   },
   {
     // Doubled !important is invalid CSS: old minifiers tolerated it, new
-    // ones (lightningcss via Vite 8) fail the build. Variables in
-    // _variables.scss already carry !important — never add another.
+    // ones (lightningcss via Vite 8) fail the build. The `override()` mixin
+    // already appends !important — never add another.
     name: "double-important",
     pattern: /!important\s*!important/,
   },
