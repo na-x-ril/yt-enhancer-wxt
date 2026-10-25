@@ -81,6 +81,7 @@ body ytd-app {
           max-width: 100%,
           margin-left: 0px,
           margin-right: 0px,
+          margin-bottom: 2rem,
         )
       );
 
@@ -95,6 +96,54 @@ body ytd-app {
         yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeHost {
           @include override(margin, -8px);
         }
+      }
+    }
+
+    // The channel/views/time line is narrower in the 5-column grid. Keep the
+    // flex alignment (icons stay centered with the text) and let long channel
+    // names wrap instead of being truncated with an ellipsis. When the row has
+    // a channel name, the upload time goes on its own line below; rows without
+    // a channel name (channel pages) keep views + time on one line.
+    .ytLockupMetadataViewModelMetadata {
+      .ytContentMetadataViewModelMetadataRow.ytContentMetadataViewModelMetadataRow {
+        @include override(
+          (
+            display: flex,
+            flex-wrap: wrap,
+            align-items: center,
+            overflow: visible,
+          )
+        );
+      }
+
+      .ytContentMetadataViewModelMetadataText.ytContentMetadataViewModelMetadataText,
+      .ytContentMetadataViewModelMetadataText.ytContentMetadataViewModelMetadataText
+        a {
+        @include override(
+          (
+            white-space: normal,
+            overflow: visible,
+            text-overflow: clip,
+            overflow-wrap: break-word,
+          )
+        );
+      }
+
+      // Only push the upload time to its own line when the row actually shows
+      // a channel name, i.e. there is metadata text (channel name, or one of
+      // several collaboration channels) before the play icon. On channel pages
+      // the play icon comes first, so views + time stay on one line.
+      .ytContentMetadataViewModelMetadataRow.ytContentMetadataViewModelMetadataRow:has(
+          .ytContentMetadataViewModelMetadataText
+            ~ .ytContentMetadataViewModelLeadingIcon
+        )
+        .ytContentMetadataViewModelMetadataTextLastPart.ytContentMetadataViewModelMetadataTextLastPart {
+        @include override(
+          (
+            flex: 0 0 100%,
+            width: 100%,
+          )
+        );
       }
     }
   }
