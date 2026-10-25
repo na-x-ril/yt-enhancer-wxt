@@ -51,8 +51,26 @@ body ytd-app {
       )
     );
 
-    > ytd-rich-section-renderer.ytd-rich-grid-renderer.ytd-rich-grid-renderer {
-      @include override(display, $display-hidden);
+    // Shelves (Shorts, Explore topics, etc.) and the continuation loader are
+    // full-width rows in the native layout. Without spanning every grid track
+    // they get squeezed into a single item column.
+    > ytd-rich-section-renderer,
+    > ytd-continuation-item-renderer {
+      @include override(
+        (
+          grid-column-start: 1,
+          grid-column-end: -1,
+          width: 100%,
+        )
+      );
+
+      > #content#content {
+        @include override(margin, 0px);
+
+        #contents#contents ytd-rich-item-renderer {
+          @include override(width, 29rem);
+        }
+      }
     }
 
     ytd-rich-item-renderer.ytd-rich-grid-renderer.ytd-rich-grid-renderer {
