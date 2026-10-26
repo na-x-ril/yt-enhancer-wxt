@@ -22,6 +22,10 @@ $toggle-off: rgba(255, 255, 255, 0.28);
 }
 
 html body {
+  .hide.hide {
+    @include override(display, $display-hidden);
+  }
+
   div.TUXPopover-popover.TUXPopover-popover {
     @include override(
       (

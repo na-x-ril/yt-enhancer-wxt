@@ -17,6 +17,7 @@ import {
 import { sanitizeTiktokConfig } from "../../types";
 import type { TiktokConfig } from "../../types";
 import { loadTiktokConfig } from "../config-store";
+import { KeydownListener } from "../shared/keydown";
 import { PlaybackController } from "../shared/playback";
 
 const VIDEO_TIMEOUT_MS = 10000;
@@ -43,6 +44,9 @@ class SearchFeature {
   private destroyed = false;
   private readonly recheckTimers = new Set<ReturnType<typeof setTimeout>>();
   private readonly playback = new PlaybackController(() => this.unmutePage());
+  private readonly keydown = new KeydownListener((event) =>
+    this.handleKeydown(event),
+  );
 
   async init(): Promise<() => void> {
     this.destroyed = false;
@@ -59,6 +63,7 @@ class SearchFeature {
     // `play` does not bubble, but capture phase still reaches document.
     document.addEventListener("play", onPlay, true);
     window.addEventListener(TIKTOK_EVENTS.setting, onSetting);
+    this.keydown.start();
 
     // Results may already be autoplaying before this listener exists.
     this.unmutePage();
@@ -67,10 +72,23 @@ class SearchFeature {
     return () => {
       document.removeEventListener("play", onPlay, true);
       window.removeEventListener(TIKTOK_EVENTS.setting, onSetting);
+      this.keydown.stop();
       this.clearRechecks();
       this.playback.destroy();
       this.destroyed = true;
     };
+  }
+
+  /**
+   * Per-path shortcut hook. Search shortcuts go here; the shared listener
+   * handles capture, editable-field filtering, and cleanup.
+   */
+  private handleKeydown(event: KeyboardEvent): void {
+    switch (event.key) {
+      // Add search shortcuts here.
+      default:
+        return;
+    }
   }
 
   private handleSetting(event: Event): void {

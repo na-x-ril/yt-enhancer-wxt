@@ -12,6 +12,7 @@ import type { TiktokSettingEventDetail } from "../../events";
 import { loadTiktokConfig } from "../config-store";
 import { sanitizeTiktokConfig } from "../../types";
 import type { TiktokConfig } from "../../types";
+import { KeydownListener } from "../shared/keydown";
 import { PlaybackController } from "../shared/playback";
 import { VolumeSwitch } from "../shared/volume-switch";
 
@@ -20,6 +21,9 @@ class FeedFeature {
   private destroyed = false;
   private readonly playback = new PlaybackController(() => this.unmute());
   private readonly volumeSwitch = new VolumeSwitch(this.playback);
+  private readonly keydown = new KeydownListener((event) =>
+    this.handleKeydown(event),
+  );
 
   async init(): Promise<() => void> {
     this.destroyed = false;
@@ -34,6 +38,7 @@ class FeedFeature {
     // `play` does not bubble, but capture phase still reaches document.
     document.addEventListener("play", onPlay, true);
     window.addEventListener(TIKTOK_EVENTS.setting, onSetting);
+    this.keydown.start();
 
     // The first video may already be playing before this listener exists.
     this.unmute();
@@ -42,10 +47,23 @@ class FeedFeature {
     return () => {
       document.removeEventListener("play", onPlay, true);
       window.removeEventListener(TIKTOK_EVENTS.setting, onSetting);
+      this.keydown.stop();
       this.volumeSwitch.destroy();
       this.playback.destroy();
       this.destroyed = true;
     };
+  }
+
+  /**
+   * Per-path shortcut hook. Feed shortcuts go here; the shared listener
+   * handles capture, editable-field filtering, and cleanup.
+   */
+  private handleKeydown(event: KeyboardEvent): void {
+    switch (event.key) {
+      // Add feed shortcuts here.
+      default:
+        return;
+    }
   }
 
   private handleSetting(event: Event): void {
