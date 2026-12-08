@@ -1,5 +1,8 @@
 // lib/sites/tiktok/styles/_mixins.scss
 
+@use "sass:list";
+@use "sass:meta";
+
 @mixin highlighted {
   @include override(
     (
@@ -19,16 +22,16 @@
 }
 
 @mixin override($properties, $values...) {
-  @if type-of($properties) == "map" {
+  @if meta.type-of($properties) == "map" {
     @each $prop, $val in $properties {
       #{$prop}: $val !important;
     }
-  } @else if type-of($properties) == "list" and length($values) == 1 {
+  } @else if meta.type-of($properties) == "list" and length($values) == 1 {
     @each $prop in $properties {
       #{$prop}: nth($values, 1) !important;
     }
   } @else if
-    type-of($properties) ==
+    meta.type-of($properties) ==
     "list" and
     length($properties) ==
     length($values)

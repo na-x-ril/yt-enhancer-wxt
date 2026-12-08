@@ -26,12 +26,15 @@ export function isEditableTarget(target: EventTarget | null): boolean {
 }
 
 export class KeydownListener {
-  private cleanup: (() => void) | null = null;
+  private controller: AbortController | null = null;
 
   constructor(private readonly handler: KeydownHandler) {}
 
   start(options: KeydownListenerOptions = {}): void {
     this.stop();
+
+    const controller = new AbortController();
+    this.controller = controller;
 
     const target = options.target ?? document;
     const capture = options.capture ?? true;
@@ -41,13 +44,14 @@ export class KeydownListener {
       this.handler(keyboardEvent);
     };
 
-    target.addEventListener("keydown", listener, capture);
-    this.cleanup = () =>
-      target.removeEventListener("keydown", listener, capture);
+    target.addEventListener("keydown", listener, {
+      capture,
+      signal: controller.signal,
+    });
   }
 
   stop(): void {
-    this.cleanup?.();
-    this.cleanup = null;
+    this.controller?.abort();
+    this.controller = null;
   }
 }
