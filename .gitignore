@@ -33,3 +33,4 @@ lib/sites/youtube/features/sponsorblock/test-data.ts
 AGENTS.md
 .opencode/
 graphify-out/
+.local/

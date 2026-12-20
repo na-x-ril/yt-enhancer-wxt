@@ -73,28 +73,76 @@ body ytd-app {
       }
     }
 
-    ytd-rich-item-renderer.ytd-rich-grid-renderer.ytd-rich-grid-renderer {
+    // The home grid renders items with ytdRichItemRendererHost and no
+    // #content wrapper, while channel pages still use the older
+    // ytd-rich-grid-renderer scope classes. Match direct grid items only:
+    // shelf items (Shorts, topics) are deeper descendants and keep their
+    // native margins, which provide the spacing between shelf cards. Size
+    // every lockup level explicitly: without a definite lockup width the
+    // card shrink-wraps to min-content (tiny thumbnail, one character per
+    // line in the title and metadata).
+    > ytd-rich-item-renderer {
       @include override(
         (
           display: block,
           width: 100%,
           max-width: 100%,
+          min-width: 0px,
           margin-left: 0px,
           margin-right: 0px,
           margin-bottom: 2rem,
         )
       );
 
+      yt-lockup-view-model.ytLockupViewModelWrapper {
+        @include override(
+          (
+            display: flex,
+            flex-direction: column,
+            width: 100%,
+            max-width: 100%,
+            min-width: 0px,
+          )
+        );
+      }
+
       div.ytLockupViewModelHost.ytLockupViewModelHost {
         @include override(
           (
-            display: block,
+            display: flex,
+            flex-direction: column,
             width: 100%,
+            min-width: 0px,
           )
         );
 
         yt-touch-feedback-shape.ytSpecTouchFeedbackShapeHost.ytSpecTouchFeedbackShapeHost {
           @include override(margin, -8px);
+        }
+
+        a.ytLockupViewModelContentImage {
+          @include override(width, 100%);
+
+          yt-thumbnail-view-model.ytThumbnailViewModelHost {
+            @include override(width, 100%);
+          }
+        }
+
+        div.ytLockupViewModelMetadata {
+          @include override(width, 100%);
+        }
+
+        // Avatar + menu button are siblings of the text container in the
+        // metadata row. Grow the text into the remaining width (basis 0, so
+        // it cannot push the menu button out) instead of shrink-wrapping to
+        // its longest word.
+        .ytLockupMetadataViewModelTextContainer {
+          @include override(
+            (
+              flex: 1 1 0%,
+              min-width: 0px,
+            )
+          );
         }
       }
     }
@@ -166,10 +214,6 @@ body ytd-app {
 
   ytd-rich-grid-renderer.style-scope.ytd-two-column-browse-results-renderer.ytd-two-column-browse-results-renderer {
     @include override(--ytd-rich-grid-items-per-row, 5);
-
-    yt-lockup-view-model.lockup.ytLockupViewModelWrapper.ytLockupViewModelWrapper {
-      @include override(width, calc(36rem - 0.5rem));
-    }
   }
 
   #frosted-glass#frosted-glass.with-chipbar.ytd-app {
